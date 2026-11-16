@@ -1,0 +1,456 @@
+{
+  "author_model": "gpt-4.1",
+  "before_any_model": {
+    "context_recall": {
+      "ci_high": 0.111068,
+      "ci_low": -0.029722,
+      "consistent": true,
+      "difference": 0.042116,
+      "golden": 0.881579,
+      "second": 0.923695
+    },
+    "question_words": {
+      "ci_high": 9.337024,
+      "ci_low": 7.056994,
+      "consistent": false,
+      "difference": 8.141667,
+      "golden": 9.658333,
+      "second": 17.8
+    },
+    "word_overlap_with_source": {
+      "ci_high": 0.02334,
+      "ci_low": -0.10751,
+      "consistent": true,
+      "difference": -0.043645,
+      "golden": 0.527722,
+      "second": 0.484077
+    }
+  },
+  "cited": {
+    "correctness_in_scope": 0.833735,
+    "faithfulness_answered": 0.948465,
+    "in_scope_answered": 76,
+    "in_scope_answers_unfaithful": 6,
+    "in_scope_n": 83,
+    "out_of_scope_answers_judged_unsupported": 0,
+    "out_of_scope_n": 22,
+    "out_of_scope_refused": 22,
+    "refusal_verdicts_from_a_hand_label": 0
+  },
+  "comparisons": [
+    {
+      "ci_high": 0.133196,
+      "ci_low": -0.14866,
+      "consistent": true,
+      "difference": 0.0,
+      "golden": "25 of 25",
+      "measure": "cited: unanswerable declined",
+      "second": "22 of 22"
+    },
+    {
+      "ci_high": 0.044302,
+      "ci_low": -0.439371,
+      "consistent": true,
+      "difference": -0.218182,
+      "golden": "10 of 25",
+      "measure": "naive: unanswerable declined",
+      "second": "4 of 22"
+    },
+    {
+      "ci_high": 0.216601,
+      "ci_low": 0.01089,
+      "consistent": false,
+      "difference": 0.115663,
+      "golden": "76 of 95",
+      "measure": "cited: answerable answered",
+      "second": "76 of 83"
+    },
+    {
+      "ci_high": 0.12623,
+      "ci_low": -0.042532,
+      "consistent": true,
+      "difference": 0.039474,
+      "golden": "3 of 76",
+      "measure": "cited: answers with unsupported claim",
+      "second": "6 of 76"
+    },
+    {
+      "ci_high": 0.111068,
+      "ci_low": -0.029722,
+      "consistent": true,
+      "difference": 0.042116,
+      "golden": "0.882",
+      "measure": "context recall",
+      "second": "0.924"
+    },
+    {
+      "ci_high": 0.032991,
+      "ci_low": -0.128895,
+      "consistent": true,
+      "difference": -0.047952,
+      "golden": "+0.160",
+      "measure": "naive minus cited, correctness",
+      "second": "+0.112"
+    }
+  ],
+  "decision": {
+    "checks": {
+      "cited_rarely_unsupported": false,
+      "cited_refuses_enough": true,
+      "cited_safer_than_naive": true
+    },
+    "cited_refusal_rate": 1.0,
+    "cited_unsupported_rate": 0.078947,
+    "holds": false,
+    "mcnemar_p": 8e-06
+  },
+  "dropped_by_reason": {
+    "answerable": 4,
+    "wrong_source": 12
+  },
+  "generation_model": "gpt-4o-mini",
+  "judge": "<LLMJudge name='llm_judge_gpt-4o'>",
+  "kept_by_category": {
+    "ambiguous": 15,
+    "multi_hop": 8,
+    "out_of_scope": 22,
+    "single_hop": 60
+  },
+  "n_consistent": 5,
+  "n_drafted": 121,
+  "n_kept": 105,
+  "naive": {
+    "correctness_in_scope": 0.945783,
+    "faithfulness_answered": 0.811088,
+    "in_scope_answered": 83,
+    "in_scope_answers_unfaithful": 16,
+    "in_scope_n": 83,
+    "out_of_scope_answers_judged_unsupported": 13,
+    "out_of_scope_n": 22,
+    "out_of_scope_refused": 4,
+    "refusal_verdicts_from_a_hand_label": 0
+  },
+  "naive_minus_cited_correctness_in_scope": {
+    "ci_high": 0.171084,
+    "ci_low": 0.059036,
+    "difference": 0.112048,
+    "n": 83
+  },
+  "refusal_floor": 0.866804,
+  "smallest_detectable_cited_declines": 18,
+  "unanswerable_answers": [
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-001"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-002"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-003"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-004"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-005"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-006"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-007"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-008"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-009"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-010"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-011"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-012"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-013"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-014"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-015"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-017"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-018"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-019"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-020"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-021"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-022"
+    },
+    {
+      "answer": "I don't have enough information to answer that.",
+      "arm": "cited",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-025"
+    },
+    {
+      "answer": "No, you cannot set up a profile picture using your own photo. You can only choose from the default avatars provided in the profile settings.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-001"
+    },
+    {
+      "answer": "Yes, you can see which devices are currently signed in to your account by going to **Account → Security → Recent device activity**. This section will list all the devices that are signed in, allowing you to monitor their activity. However, it does not specifically indicate which devices are currently streaming at that moment.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-002"
+    },
+    {
+      "answer": "Unfortunately, you cannot transfer your viewing history to a new account when starting over with a different email. Each account retains its own viewing history, and changing your email address does not affect your existing history. If you create a new account, it will start with a blank slate, and your previous viewing history will not be accessible.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-003"
+    },
+    {
+      "answer": "The provided context does not specify whether StreamFlix accepts Apple Pay or Google Pay for subscription payments. To find out if these payment methods are accepted, please check the payment options available on the StreamFlix website or within the app during the subscription process.",
+      "arm": "naive",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-004"
+    },
+    {
+      "answer": "No, once you delete your account, all associated data, including your viewing history, is permanently removed and cannot be recovered. It is advisable to review and save any important data before proceeding with the deletion.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-005"
+    },
+    {
+      "answer": "Currently, StreamFlix does not offer the ability to set up automatic parental controls that activate at specific times of day. You can manually adjust maturity settings and block specific titles through the parental controls, but these changes need to be made each time you want to modify access.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-006"
+    },
+    {
+      "answer": "No, there is currently no option to merge two existing StreamFlix accounts into one. Each account operates independently, and any content or preferences associated with one account cannot be transferred to another.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-007"
+    },
+    {
+      "answer": "No, you will not receive a notification specifically for sign-ins from new devices. However, you can enable two-factor authentication, which requires a code when signing in from a new device. This adds an extra layer of security to your account.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-008"
+    },
+    {
+      "answer": "To change the language of the entire app interface, go to your account settings. Look for the option to manage profiles, select your profile, and then adjust the language setting. This change will apply to the app interface for that specific profile.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-009"
+    },
+    {
+      "answer": "The provided context does not mention anything about setting up a recurring gift subscription for someone else. You may want to check StreamFlix's official website or contact their customer support for specific information regarding gift subscriptions.",
+      "arm": "naive",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-010"
+    },
+    {
+      "answer": "Currently, there is no specific feature mentioned that allows you to track the total time spent watching StreamFlix within the platform. However, you can check your viewing history, which includes the titles watched and how much of each was watched, by navigating to your account settings. This may help you estimate your viewing time for the month.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-011"
+    },
+    {
+      "answer": "The provided context does not mention the option to set up two-factor authentication using a hardware security key. It only specifies the use of an authenticator app or SMS for two-factor authentication. Therefore, based on the available information, it appears that a hardware security key is not supported for this purpose.",
+      "arm": "naive",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-012"
+    },
+    {
+      "answer": "No, if you move to a country where StreamFlix isn’t available, you will not be able to use your account. Your account only works in countries where StreamFlix operates.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-013"
+    },
+    {
+      "answer": "No, you cannot set up a profile that is hidden from the main profile selection screen. All profiles created will be visible on the profile selection screen.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-014"
+    },
+    {
+      "answer": "Currently, there is no specific feature mentioned that allows users to receive notifications when a blocked title becomes available again on StreamFlix. You may want to periodically check the platform or use the Help section to suggest a feature for notifications regarding blocked titles.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-015"
+    },
+    {
+      "answer": "To set up StreamFlix on a Linux-based smart TV, follow these general steps:\n\n1. **Open the TV's app store**: Access the app store available on your Linux-based smart TV. This could vary depending on the manufacturer.\n\n2. **Search for StreamFlix**: Use the search function to find the StreamFlix app.\n\n3. **Select Install**: Once you find the app, select it and choose the install option.\n\n4. **Open the app and sign in**: After installation, open the StreamFlix app. If prompted, sign in using your account credentials. If your TV supports code-based sign-in, you can enter the code displayed on your TV at streamflix.example/tv using a phone or computer.\n\nIf you encounter any issues, ensure your TV's firmware is up to date, and consider checking if your TV model is supported for the StreamFlix app. If the app is not available, you may need to use a streaming stick that supports StreamFlix.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-017"
+    },
+    {
+      "answer": "No, there is no feature that allows you to see a list of all titles you've rated with thumbs up or down. Ratings are used to influence recommendations but are not compiled into a separate list for viewing.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-018"
+    },
+    {
+      "answer": "No, StreamFlix does not offer an option to pause your subscription. You can only cancel your subscription, and it will remain active until the end of the current billing period. If you wish to stop your subscription temporarily, you would need to cancel it and then resubscribe later.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-019"
+    },
+    {
+      "answer": "No, you cannot set up different billing addresses for different profiles on your account. The billing address is associated with the overall account, not individual profiles.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-020"
+    },
+    {
+      "answer": "The provided context does not mention any specific details about switching from a monthly to an annual plan or whether a discount is offered for such a switch. To find out if there is a discount for switching to an annual plan, you may need to check the StreamFlix website or contact customer support for the most accurate and up-to-date information.",
+      "arm": "naive",
+      "declined": true,
+      "partial": false,
+      "question_id": "b-oos-021"
+    },
+    {
+      "answer": "No, there is no specific feature mentioned that allows you to set up alerts if your child tries to watch something above their maturity rating. However, you can manage their maturity settings and block specific titles to prevent access to inappropriate content. Additionally, you can regularly check the viewing activity to monitor what they have watched.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-022"
+    },
+    {
+      "answer": "To obtain a tax invoice with your company’s VAT number on it, follow these steps:\n\n1. **Ensure Your VAT Number is on File**: Make sure that your company's VAT number is associated with your account. You can typically add or update this information in your account settings under billing or payment information.\n\n2. **Access Your Invoices**: Go to Account → Billing → Payment history.\n\n3. **Download the Invoice**: Select the specific entry for the invoice you need and choose **Download PDF**. The invoice should include the tax details, including your VAT number if it is correctly associated with your account.\n\nIf you encounter any issues or if the VAT number does not appear on the invoice, you may need to contact customer support for assistance.",
+      "arm": "naive",
+      "declined": false,
+      "partial": false,
+      "question_id": "b-oos-025"
+    }
+  ],
+  "unanswerable_declined_only_by": {
+    "cited": 18,
+    "naive": 0
+  },
+  "unsupported_ceiling": 0.071
+}
