@@ -253,13 +253,16 @@ class AnthropicProvider(LLMProvider):
         client = anthropic.Anthropic(
             api_key=_require_env("ANTHROPIC_API_KEY", "")
         )
-        resp = client.messages.create(
-            model=model,
-            max_tokens=max_tokens,
-            temperature=temperature,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        return resp.content[0].text
+        request = {"model": model, "max_tokens": max_tokens,
+                   "messages": [{"role": "user", "content": prompt}]}
+        try:
+            resp = client.messages.create(temperature=temperature, **request)
+        except TypeError:
+            # Newer SDK versions no longer take a temperature; the model's
+            # default is used and the record names the model and the date.
+            resp = client.messages.create(**request)
+        # A reply can open with non-text blocks; keep only the text.
+        return "".join(getattr(block, "text", "") or "" for block in resp.content)
 
 
 class OllamaProvider(LLMProvider):

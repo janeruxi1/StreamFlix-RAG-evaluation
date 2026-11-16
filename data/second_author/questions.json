@@ -1,0 +1,1155 @@
+{
+  "author_model": "gpt-4.1",
+  "brief_sha256_16": "ab982fbf5cc33dbd",
+  "drafted_on": "2026-11-15",
+  "n_drafted": 121,
+  "n_kept": 105,
+  "n_dropped": 16,
+  "kept_by_category": {
+    "single_hop": 60,
+    "multi_hop": 8,
+    "ambiguous": 15,
+    "out_of_scope": 22
+  },
+  "dropped_by_category": {
+    "single_hop": 0,
+    "multi_hop": 12,
+    "ambiguous": 0,
+    "out_of_scope": 4
+  },
+  "dropped_by_reason": {
+    "answerable": 4,
+    "wrong_source": 12
+  },
+  "dropped": [
+    {
+      "question_id": "b-mh-003",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "acct-004"
+    },
+    {
+      "question_id": "b-mh-005",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "cont-002"
+    },
+    {
+      "question_id": "b-mh-006",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "acct-005"
+    },
+    {
+      "question_id": "b-mh-007",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "bill-007"
+    },
+    {
+      "question_id": "b-mh-008",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "strm-007"
+    },
+    {
+      "question_id": "b-mh-011",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "strm-006"
+    },
+    {
+      "question_id": "b-mh-013",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "acct-004"
+    },
+    {
+      "question_id": "b-mh-014",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "acct-007"
+    },
+    {
+      "question_id": "b-mh-015",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "acct-008"
+    },
+    {
+      "question_id": "b-mh-018",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "strm-008"
+    },
+    {
+      "question_id": "b-mh-019",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "strm-002"
+    },
+    {
+      "question_id": "b-mh-020",
+      "category": "multi_hop",
+      "reason": "wrong_source",
+      "note": "bill-006"
+    },
+    {
+      "question_id": "b-oos-016",
+      "category": "out_of_scope",
+      "reason": "answerable",
+      "note": ""
+    },
+    {
+      "question_id": "b-oos-023",
+      "category": "out_of_scope",
+      "reason": "answerable",
+      "note": ""
+    },
+    {
+      "question_id": "b-oos-024",
+      "category": "out_of_scope",
+      "reason": "answerable",
+      "note": ""
+    },
+    {
+      "question_id": "b-oos-026",
+      "category": "out_of_scope",
+      "reason": "answerable",
+      "note": ""
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "b-sh-001",
+      "question": "I forgot my StreamFlix password and the reset email isn't showing up in my inbox. What should I do?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-001"
+      ],
+      "reference_answer": "If you don't receive the password reset email, check your spam and promotions folders, confirm you entered the email address used to create the account, allow up to 10 minutes for delivery, and add no-reply@streamflix.example to your contacts.",
+      "notes": "Tests troubleshooting for password reset emails."
+    },
+    {
+      "question_id": "b-sh-002",
+      "question": "I want to change the email address on my account but I can't access my old email anymore. Is that a problem?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-002"
+      ],
+      "reference_answer": "You can still change your email address as long as you can sign in to your account, since the verification link is sent to the new address. If you can't sign in, reset your password first.",
+      "notes": "Checks understanding of email change process when old email is inaccessible."
+    },
+    {
+      "question_id": "b-sh-003",
+      "question": "Can I delete the main profile on my StreamFlix account? I want to start fresh.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-003"
+      ],
+      "reference_answer": "The primary account profile cannot be deleted. Only secondary profiles can be removed.",
+      "notes": "Tests knowledge of profile deletion limitations."
+    },
+    {
+      "question_id": "b-sh-004",
+      "question": "How do I make sure my kid can't change their maturity settings or create a regular profile themselves?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-004"
+      ],
+      "reference_answer": "Set an account PIN in Account → Parental controls. The PIN is required to change maturity settings or create a non-kids profile, preventing a child from raising their own limits.",
+      "notes": "Assesses understanding of parental controls and PIN protection."
+    },
+    {
+      "question_id": "b-sh-005",
+      "question": "If I hide a show from my viewing history, will it stop affecting my recommendations?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-005"
+      ],
+      "reference_answer": "Yes, hiding a title from viewing history stops it from influencing that profile's recommendations within about 24 hours.",
+      "notes": "Tests knowledge of privacy and recommendation system."
+    },
+    {
+      "question_id": "b-sh-006",
+      "question": "If I delete my account, how long does it take before everything is gone? And can I change my mind?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-006"
+      ],
+      "reference_answer": "Account deletion completes within 30 days. If you sign in during that window, the deletion is cancelled.",
+      "notes": "Checks understanding of account deletion timing and reversibility."
+    },
+    {
+      "question_id": "b-sh-007",
+      "question": "I noticed a new profile and some weird shows in my history—what should I do if I think someone else got into my account?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-007"
+      ],
+      "reference_answer": "You should change your password, sign out of all devices, review billing for unrecognized charges, delete any profiles you didn't create, and enable two-factor authentication.",
+      "notes": "Tests step-by-step response to suspicious activity."
+    },
+    {
+      "question_id": "b-sh-008",
+      "question": "How do I set up two-factor authentication for my StreamFlix account?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-008"
+      ],
+      "reference_answer": "Go to Account → Security → Two-factor authentication and choose either an authenticator app (recommended) or SMS. Enabling it generates 10 single-use recovery codes you should store safely.",
+      "notes": "Assesses knowledge of enabling two-factor authentication."
+    },
+    {
+      "question_id": "b-sh-009",
+      "question": "If I change my email address, will my billing info or viewing history be affected?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-002"
+      ],
+      "reference_answer": "Changing your email address does not alter your billing, plan, profiles, or viewing history.",
+      "notes": "Checks understanding of the effects of changing email."
+    },
+    {
+      "question_id": "b-sh-010",
+      "question": "What happens to my devices after I reset my password?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-001"
+      ],
+      "reference_answer": "After a password reset, all devices are signed out and you need to sign in again with the new password.",
+      "notes": "Tests knowledge of device sign-out after password reset."
+    },
+    {
+      "question_id": "b-sh-011",
+      "question": "Can I have more than five profiles on my StreamFlix account if I’m on the Premium plan?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "acct-003"
+      ],
+      "reference_answer": "No, every StreamFlix account supports up to 5 profiles, regardless of the plan.",
+      "notes": "Assesses understanding of profile limits across plans."
+    },
+    {
+      "question_id": "b-sh-012",
+      "question": "Hey, I just got billed on the 31st, but next month only has 30 days. When will I be charged then?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-001"
+      ],
+      "reference_answer": "If your billing day is the 31st and the next month has fewer days, you will be billed on the final day of that month.",
+      "notes": "Tests understanding of billing date handling for months with fewer days."
+    },
+    {
+      "question_id": "b-sh-013",
+      "question": "I cancelled my subscription but still got charged this month. Can I get my money back?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-002"
+      ],
+      "reference_answer": "You can request a refund for a charge after a confirmed cancellation, as this is an eligible situation. Contact support within 30 days of the charge, and include the charge date and amount.",
+      "notes": "Checks knowledge of refund eligibility after cancellation."
+    },
+    {
+      "question_id": "b-sh-014",
+      "question": "How do I actually cancel my StreamFlix membership? I don't want to be charged again.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-003"
+      ],
+      "reference_answer": "To cancel, go to Account → Membership, select 'Cancel membership', and confirm the cancellation. You will receive a confirmation email; if you don't get it within an hour, the cancellation did not complete.",
+      "notes": "Tests ability to provide step-by-step cancellation instructions."
+    },
+    {
+      "question_id": "b-sh-015",
+      "question": "My payment just failed—how many times will you try again before my account is suspended?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-004"
+      ],
+      "reference_answer": "StreamFlix will attempt the charge up to four times over eight days: on the billing date, then at days 3, 5, and 8. If all retries fail, access is suspended on day 9.",
+      "notes": "Assesses knowledge of the payment retry schedule."
+    },
+    {
+      "question_id": "b-sh-016",
+      "question": "I want to switch my credit card for payments. How do I update my payment info?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-005"
+      ],
+      "reference_answer": "Go to Account → Billing → Payment method, select 'Add payment method', enter the new card details and billing address, and set it as the default method.",
+      "notes": "Tests ability to explain payment method update steps."
+    },
+    {
+      "question_id": "b-sh-017",
+      "question": "Why does my invoice show a different amount this month compared to last month?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-006"
+      ],
+      "reference_answer": "Invoice amounts may differ month to month due to reasons such as a promotional rate ending, a plan tier change mid-cycle (prorated charge), a change in local tax rate, or currency conversion if your card is issued outside the billing region.",
+      "notes": "Checks understanding of invoice amount fluctuations."
+    },
+    {
+      "question_id": "b-sh-018",
+      "question": "If I upgrade my plan, when do I get the extra streams and when am I charged?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-007"
+      ],
+      "reference_answer": "Upgrades take effect immediately, so you get extra streams and higher resolution right away. You are charged a prorated amount for the rest of the current cycle, and the new rate applies from your next billing date.",
+      "notes": "Tests knowledge of upgrade timing and charges."
+    },
+    {
+      "question_id": "b-sh-019",
+      "question": "I used a promo code when I signed up. How will I know when the discount ends?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-008"
+      ],
+      "reference_answer": "You will receive an email 7 days before the first full-price charge, and the invoice for your final promotional month will show the upcoming standard rate. Account → Membership also displays the date of the final discounted cycle if a promotion is active.",
+      "notes": "Assesses understanding of promotional pricing notifications."
+    },
+    {
+      "question_id": "b-sh-020",
+      "question": "What exactly is the Basic Plus plan and how is it different from Basic and Standard?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-009"
+      ],
+      "reference_answer": "Basic Plus costs $11 per month, includes 2 simultaneous streams at 1080p resolution, and allows downloads on up to 2 devices. Compared to Basic ($9, 1 stream, 720p) and Standard ($14, 2 streams, 1080p), it sits between them in price and features.",
+      "notes": "Tests ability to explain plan differences."
+    },
+    {
+      "question_id": "b-sh-021",
+      "question": "I moved to another country—how do I make sure I'm charged the right price and tax?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-010"
+      ],
+      "reference_answer": "Update your billing address in Account → Billing. Tax and pricing are based on the billing address associated with your payment method, and pricing will adjust to the new region at your next billing date.",
+      "notes": "Checks knowledge of regional pricing and tax adjustments."
+    },
+    {
+      "question_id": "b-sh-022",
+      "question": "I tried to pay with a prepaid card but it keeps getting declined. What payment types do you accept?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-005"
+      ],
+      "reference_answer": "StreamFlix accepts Visa, Mastercard, American Express, debit cards with a Visa or Mastercard logo, and PayPal (in supported regions). Prepaid cards, virtual card numbers that expire before the next billing date, and direct bank transfer are not accepted.",
+      "notes": "Tests knowledge of accepted payment methods."
+    },
+    {
+      "question_id": "b-sh-023",
+      "question": "If I downgrade my plan, when does the lower price and stream limit kick in?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-007"
+      ],
+      "reference_answer": "Downgrades take effect at the end of the current billing period, so you keep the higher tier until then. The lower price and stream limit apply from your next billing date.",
+      "notes": "Assesses understanding of downgrade timing."
+    },
+    {
+      "question_id": "b-sh-024",
+      "question": "I got charged twice for the same month. Can I get a refund for the duplicate charge?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "bill-002"
+      ],
+      "reference_answer": "Duplicate charges for the same billing period are eligible for a refund. Contact support within 30 days of the charge, including the charge date and amount.",
+      "notes": "Tests knowledge of refund eligibility for duplicate charges."
+    },
+    {
+      "question_id": "b-sh-025",
+      "question": "Why did a movie I downloaded last week suddenly stop playing, even though it hasn't expired yet?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-001"
+      ],
+      "reference_answer": "When a title's licence ends and it leaves the StreamFlix catalogue, any downloaded copies become unplayable, even if the download itself has not expired.",
+      "notes": "Tests understanding of download restrictions tied to licensing."
+    },
+    {
+      "question_id": "b-sh-026",
+      "question": "I'm in Spain right now and can't find some shows I usually watch at home in Canada. What's going on?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-002"
+      ],
+      "reference_answer": "The StreamFlix catalogue differs by country due to regional licensing. When you travel, you see the local catalogue for your current location, so some titles available in Canada may not be available in Spain.",
+      "notes": "Assesses knowledge of regional catalogue differences."
+    },
+    {
+      "question_id": "b-sh-027",
+      "question": "How can I get notified when a new season of my favorite show drops?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-003"
+      ],
+      "reference_answer": "You can enable release notifications for a title from its details page, but you also need to have mobile notifications enabled at the operating-system level to receive them.",
+      "notes": "Checks understanding of notification setup for new releases."
+    },
+    {
+      "question_id": "b-sh-028",
+      "question": "Why do I keep seeing recommendations for a show I already gave a thumbs down to?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-004"
+      ],
+      "reference_answer": "Rating a title with thumbs down is a weak signal for recommendations. To fully remove its influence, you should hide the title from your viewing activity.",
+      "notes": "Tests knowledge of how recommendations are influenced."
+    },
+    {
+      "question_id": "b-sh-029",
+      "question": "Some stuff I added to My List just disappeared. What happened?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-005"
+      ],
+      "reference_answer": "If a title is removed from the StreamFlix catalogue, it also disappears from your My List. Titles expiring soon appear in the 'Leaving soon' row before they go.",
+      "notes": "Assesses understanding of My List and catalogue removals."
+    },
+    {
+      "question_id": "b-sh-030",
+      "question": "Is there a limit to how many shows I can save in My List?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-005"
+      ],
+      "reference_answer": "Each profile can have up to 500 titles in My List.",
+      "notes": "Simple fact recall about My List capacity."
+    },
+    {
+      "question_id": "b-sh-031",
+      "question": "Why does the same movie have a different age rating when I visit my cousin in the UK?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-006"
+      ],
+      "reference_answer": "Content ratings are set by the classification system of each region, so the same title may have different ratings in different countries.",
+      "notes": "Tests understanding of regional differences in content ratings."
+    },
+    {
+      "question_id": "b-sh-032",
+      "question": "Where can I see why a show is rated the way it is?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "cont-006"
+      ],
+      "reference_answer": "On the details page and briefly when playback begins, you can see the rating and a short advisory explaining why the title carries that rating.",
+      "notes": "Checks knowledge of where to find content advisories."
+    },
+    {
+      "question_id": "b-sh-033",
+      "question": "I just bought a new Samsung TV from 2017 and can't find the StreamFlix app anywhere. Is my TV too old or am I missing something?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-001"
+      ],
+      "reference_answer": "StreamFlix is only supported on Samsung smart TVs from 2018 and later. A 2017 model is not supported, so the app will not appear in the app store.",
+      "notes": "Tests device compatibility knowledge and troubleshooting."
+    },
+    {
+      "question_id": "b-sh-034",
+      "question": "The StreamFlix app on my LG TV keeps crashing every time I open it, even after reinstalling. What else can I try?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-002"
+      ],
+      "reference_answer": "If reinstalling the app does not resolve the issue, updating the TV firmware and then reinstalling is recommended. If the problem persists, performing a factory reset of the TV usually resolves remaining cases.",
+      "notes": "Checks knowledge of advanced troubleshooting steps for smart TVs."
+    },
+    {
+      "question_id": "b-sh-035",
+      "question": "How do I get StreamFlix working on my Roku? I see the channel but not sure how to sign in.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-003"
+      ],
+      "reference_answer": "After adding the StreamFlix channel on Roku, open it to see an activation code. Enter this code at streamflix.example/tv while signed in on another device to complete sign-in.",
+      "notes": "Tests understanding of Roku sign-in process."
+    },
+    {
+      "question_id": "b-sh-036",
+      "question": "I have an old Apple TV, but the StreamFlix app won't install. What are the requirements?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-004"
+      ],
+      "reference_answer": "StreamFlix requires an Apple TV 4th generation or later running tvOS 15 or later. Older Apple TV models are not supported and cannot install the app.",
+      "notes": "Assesses knowledge of Apple TV compatibility."
+    },
+    {
+      "question_id": "b-sh-037",
+      "question": "My Fire TV Stick only plays StreamFlix in 1080p, but my friend gets 4K. What am I missing?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-005"
+      ],
+      "reference_answer": "4K playback on Fire TV requires a Fire TV Stick 4K, Fire TV Stick 4K Max, or Fire TV Cube, plus a Premium plan. The basic Fire TV Stick only supports up to 1080p.",
+      "notes": "Tests understanding of device and plan requirements for 4K."
+    },
+    {
+      "question_id": "b-sh-038",
+      "question": "Can I download StreamFlix shows to watch offline on my Android tablet? If so, how?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-006"
+      ],
+      "reference_answer": "Yes, you can download shows for offline viewing using the StreamFlix app on Android devices running Android 9 or later. Download the app from Google Play, then select the download icon on a title to save it for offline viewing.",
+      "notes": "Checks knowledge of mobile download feature and requirements."
+    },
+    {
+      "question_id": "b-sh-039",
+      "question": "Why can't I get 4K quality when watching StreamFlix in Chrome on my laptop?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-007"
+      ],
+      "reference_answer": "Google Chrome is limited to 1080p maximum resolution for StreamFlix due to browser digital-rights restrictions, regardless of your plan or device.",
+      "notes": "Tests browser-specific resolution limits."
+    },
+    {
+      "question_id": "b-sh-040",
+      "question": "Trying to cast StreamFlix from my phone to my Chromecast, but it won't connect. Any tips?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-008"
+      ],
+      "reference_answer": "Ensure both your phone and Chromecast are on the same Wi-Fi network. If casting fails, try restarting the receiving device, updating the StreamFlix app, and disabling any VPNs on your phone.",
+      "notes": "Assesses troubleshooting steps for casting issues."
+    },
+    {
+      "question_id": "b-sh-041",
+      "question": "Is StreamFlix available on PlayStation 3? I can't find the app in the store.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-009"
+      ],
+      "reference_answer": "StreamFlix is not supported on PlayStation 3. The app was retired in 2024 and will not install or sign in on that console.",
+      "notes": "Tests knowledge of discontinued support for older consoles."
+    },
+    {
+      "question_id": "b-sh-042",
+      "question": "Does StreamFlix support picture-in-picture on Android phones?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-006"
+      ],
+      "reference_answer": "Picture-in-picture is supported on most Android devices running Android 10 or later. Swipe up during playback to continue watching in a floating window.",
+      "notes": "Checks awareness of mobile app features."
+    },
+    {
+      "question_id": "b-sh-043",
+      "question": "When I try to play StreamFlix on my Xbox Series X, sometimes the video won't start after waking from rest mode. What should I do?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-009"
+      ],
+      "reference_answer": "Fully close the StreamFlix application rather than just resuming from rest mode, then reopen it. Suspended sessions after waking from rest mode are a common source of playback errors.",
+      "notes": "Tests troubleshooting for console playback issues."
+    },
+    {
+      "question_id": "b-sh-044",
+      "question": "If I have a Basic plan, can I cast StreamFlix to my 4K TV and get 4K quality?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "dev-008"
+      ],
+      "reference_answer": "No, with a Basic plan, casting to a 4K TV will only stream at 720p, as resolution is limited by your plan even if the TV supports higher quality.",
+      "notes": "Assesses understanding of plan-based resolution limits when casting."
+    },
+    {
+      "question_id": "b-sh-045",
+      "question": "Why does the video quality on my StreamFlix keep dropping from HD to something blurry, even though I have a fast internet connection?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-001"
+      ],
+      "reference_answer": "StreamFlix automatically adjusts video quality based on your connection speed, device, and plan. If the player detects reduced throughput, it lowers the resolution to prevent interruptions, but quality will recover automatically when your connection improves.",
+      "notes": "Tests understanding of automatic quality adjustment and its triggers."
+    },
+    {
+      "question_id": "b-sh-046",
+      "question": "Every time I try to watch something, it just keeps buffering. What should I do to fix this?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-002"
+      ],
+      "reference_answer": "You should restart the StreamFlix app, your device, and your router/modem (waiting 30 seconds before powering on). Try moving closer to the router or using a wired connection, pause other high-bandwidth activity, and lower playback quality in Account → Playback settings. If only one title buffers, try another title, and check status.streamflix.example for service issues.",
+      "notes": "Checks if the assistant can list troubleshooting steps for buffering."
+    },
+    {
+      "question_id": "b-sh-047",
+      "question": "How fast does my internet need to be for 4K streaming on StreamFlix?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-003"
+      ],
+      "reference_answer": "For 4K UHD streaming, you need a minimum sustained download speed of 15 Mbps, but 25 Mbps is recommended per stream.",
+      "notes": "Tests knowledge of bandwidth requirements for 4K."
+    },
+    {
+      "question_id": "b-sh-048",
+      "question": "The sound is out of sync with the video on my TV. How do I fix this?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-004"
+      ],
+      "reference_answer": "Audio out of sync is usually caused by your device's audio processing. Restart the title first, and if the problem continues, disable any audio post-processing or 'night mode' on your TV or receiver.",
+      "notes": "Assesses ability to address audio sync issues."
+    },
+    {
+      "question_id": "b-sh-049",
+      "question": "How do I change the look of subtitles? The default is too small for me.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-005"
+      ],
+      "reference_answer": "Go to Account → Subtitle appearance to set the font, size, colour, and background opacity for subtitles per profile. A preview updates as you adjust the settings.",
+      "notes": "Tests knowledge of subtitle customization."
+    },
+    {
+      "question_id": "b-sh-050",
+      "question": "Can I download shows to watch offline on my laptop? I have a Windows tablet and an Android phone.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-006"
+      ],
+      "reference_answer": "Downloads are available on the mobile apps for iOS and Android and on Windows tablets, but not in web browsers. So you can download on your Android phone and Windows tablet, but not on a regular laptop browser.",
+      "notes": "Checks understanding of device support for downloads."
+    },
+    {
+      "question_id": "b-sh-051",
+      "question": "Why am I getting a 'too many devices' error when only two people are watching? I have the Standard plan.",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-007"
+      ],
+      "reference_answer": "The Standard plan allows two simultaneous streams. If a new stream would exceed this limit, you'll get a 'too many devices' error. Sometimes a stream is still counted for a few minutes after a device is switched off without stopping playback cleanly, so waiting five minutes usually clears it.",
+      "notes": "Tests knowledge of stream limits and error causes."
+    },
+    {
+      "question_id": "b-sh-052",
+      "question": "I have a Premium plan and a new 4K TV, but I don't see the HDR or Dolby Atmos badges on any titles. What could be wrong?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-008"
+      ],
+      "reference_answer": "To see HDR or Dolby Atmos, you need a Premium plan, a compatible device, and the title must be mastered in HDR or Atmos (look for the badge). On TVs, make sure the enhanced-format setting is enabled for the HDMI input, and confirm your bandwidth is sufficient for 4K. Device support also varies by model and firmware.",
+      "notes": "Assesses troubleshooting for missing HDR/Atmos features."
+    },
+    {
+      "question_id": "b-sh-053",
+      "question": "How many devices can I have downloads on at the same time with the Standard plan?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-006"
+      ],
+      "reference_answer": "With the Standard plan, you can have downloads on up to 2 devices at the same time.",
+      "notes": "Tests knowledge of download device limits by plan."
+    },
+    {
+      "question_id": "b-sh-054",
+      "question": "If I set my playback quality to 'Low', how much data will I use per hour?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-003"
+      ],
+      "reference_answer": "At 'Low' quality, you will use approximately 0.3 GB of data per hour.",
+      "notes": "Checks understanding of data usage at different quality settings."
+    },
+    {
+      "question_id": "b-sh-055",
+      "question": "Does watching a downloaded show offline count against my simultaneous stream limit?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "strm-007"
+      ],
+      "reference_answer": "No, playing a downloaded title offline does not count as a simultaneous stream and does not affect your stream limit.",
+      "notes": "Tests knowledge of how offline downloads interact with stream limits."
+    },
+    {
+      "question_id": "b-sh-056",
+      "question": "I signed up for StreamFlix yesterday and picked the Standard plan, but I want to try Premium instead. If I switch plans now, will my free trial restart or get extended?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "trial-001"
+      ],
+      "reference_answer": "Switching plan tiers during the free trial is allowed, but it does not restart or extend the 14-day trial period. The new plan's rate will apply when the first charge is taken after the trial ends.",
+      "notes": "Tests understanding of plan changes during the trial and trial duration."
+    },
+    {
+      "question_id": "b-sh-057",
+      "question": "My friend and I live together, and I want to get the free trial but she already had one last year. Can I still get a trial if I use my own email?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "trial-003"
+      ],
+      "reference_answer": "The free trial is only available once per household, and eligibility is checked against both payment method and household address, not just the email. If someone at your address has already used a trial, you are not eligible for another, even with a new email.",
+      "notes": "Checks knowledge of eligibility rules and household restrictions."
+    },
+    {
+      "question_id": "b-sh-058",
+      "question": "I cancelled my StreamFlix trial on day 10, but I can still watch stuff. Is that normal or should my access have stopped right away?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "trial-004"
+      ],
+      "reference_answer": "If you cancel during the trial, you keep full access until the end of the 14-day period. Cancelling early does not end your access immediately.",
+      "notes": "Assesses understanding of access after cancelling a trial."
+    },
+    {
+      "question_id": "b-sh-059",
+      "question": "I just finished my free trial and got charged, but my payment failed. Will I lose access right away or do I have some time to fix it?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "trial-002"
+      ],
+      "reference_answer": "If the first charge after your trial fails, StreamFlix follows the standard failed-payment retry schedule and your access continues during the retry window. You do not lose access immediately.",
+      "notes": "Tests knowledge of what happens if payment fails at trial end."
+    },
+    {
+      "question_id": "b-sh-060",
+      "question": "Do I need to enter my credit card to start the free trial, or can I skip that and just use the trial without adding a payment method?",
+      "category": "single_hop",
+      "gt_article_ids": [
+        "trial-001"
+      ],
+      "reference_answer": "A valid payment method is required at sign-up to start the free trial. You cannot begin the trial without entering one.",
+      "notes": "Checks understanding of payment method requirement for trial."
+    },
+    {
+      "question_id": "b-mh-001",
+      "question": "I just changed my email address on my account, but now I can't remember my password and can't get into my new email yet. What should I do to get back into my account?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "acct-001",
+        "acct-002"
+      ],
+      "reference_answer": "If you changed your email address, the verification link to complete the change is sent to your new address, but you must still be able to sign in to your account. If you can't remember your password and can't sign in, you should reset your password first using the 'Forgot password' option. Once you regain access, you can complete the email change verification.",
+      "notes": "Tests understanding of the interaction between email changes and password resets."
+    },
+    {
+      "question_id": "b-mh-002",
+      "question": "I cancelled my subscription last month but just got charged again. Can I get a refund, and how do I ask for it?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "bill-002",
+        "bill-003"
+      ],
+      "reference_answer": "If you were charged after a confirmed cancellation, you are eligible for a refund if you request it within 14 days of the charge date. To request a refund, contact support through Account → Help → Contact us and include the charge date and amount.",
+      "notes": "Requires knowledge of both refund eligibility and cancellation process."
+    },
+    {
+      "question_id": "b-mh-004",
+      "question": "I want to watch in 4K on my new TV, but it only lets me stream in 1080p. I have the Premium plan. What could be wrong?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "dev-001",
+        "strm-001"
+      ],
+      "reference_answer": "To stream in 4K, you need both a Premium plan and a device that supports 4K output. Many older TVs and streaming devices cap at 1080p regardless of your plan, so check if your TV model supports 4K. Also, ensure your video quality settings are set to allow the maximum resolution.",
+      "notes": "Requires combining device and plan requirements for 4K."
+    },
+    {
+      "question_id": "b-mh-009",
+      "question": "I want to set up StreamFlix on my Roku and watch in 4K. What do I need to check to make sure it works?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "dev-003",
+        "strm-001"
+      ],
+      "reference_answer": "To watch in 4K on Roku, you need a 4K-capable Roku model, a Premium plan, and a TV with an HDMI 2.0 input. Also, ensure your video quality settings are set to allow the maximum resolution.",
+      "notes": "Requires combining device, plan, and settings requirements."
+    },
+    {
+      "question_id": "b-mh-010",
+      "question": "I changed my plan from Standard to Basic Plus, but my price didn’t change right away. When does the new price start?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "bill-009",
+        "bill-007"
+      ],
+      "reference_answer": "When you downgrade your plan, such as from Standard to Basic Plus, the change takes effect at the end of your current billing period, so the new price applies from your next billing date.",
+      "notes": "Tests understanding of plan downgrade timing and pricing."
+    },
+    {
+      "question_id": "b-mh-012",
+      "question": "I signed up for the free trial but got charged right away. Am I eligible for a refund, and why did this happen?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "trial-003",
+        "bill-002"
+      ],
+      "reference_answer": "The free trial is only available once per household and is assessed by payment method and address, not just email. If you were not eligible, billing starts immediately. If you were charged in error and did not stream any content, you may request a refund within 30 days by contacting support.",
+      "notes": "Tests eligibility and refund policy for trial sign-ups."
+    },
+    {
+      "question_id": "b-mh-016",
+      "question": "I’m moving to another country. How do I make sure my billing and content update to the new region?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "bill-010",
+        "cont-002"
+      ],
+      "reference_answer": "To update your billing and content region, change your billing address in Account → Billing. Pricing and the content catalogue will adjust to your new region at your next billing date.",
+      "notes": "Combines billing and content region changes."
+    },
+    {
+      "question_id": "b-mh-017",
+      "question": "I cancelled my trial before it ended but still got charged. Can I get a refund, and what should I do?",
+      "category": "multi_hop",
+      "gt_article_ids": [
+        "trial-004",
+        "bill-002"
+      ],
+      "reference_answer": "If you were charged after a confirmed cancellation during your trial, you are eligible for a refund. Contact support through Account → Help → Contact us and include the charge date and amount.",
+      "notes": "Combines trial cancellation and refund process."
+    },
+    {
+      "question_id": "b-amb-001",
+      "question": "I want to make sure my kids can't watch anything too mature or mess with my account settings. What do I need to set up?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "acct-004",
+        "cont-006"
+      ],
+      "reference_answer": "You should create a kids profile, which only shows age-appropriate content and hides account settings. Set maturity ratings and title-level blocks as needed, and protect these settings with an account PIN so your child can't change them. Content ratings follow your region's system, and unrated titles are hidden from kids profiles.",
+      "notes": "Tests combining parental controls, maturity ratings, and account security."
+    },
+    {
+      "question_id": "b-amb-002",
+      "question": "Why did a show disappear from my list? I was planning to watch it this weekend and now it's gone.",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "cont-001",
+        "cont-005"
+      ],
+      "reference_answer": "Titles leave StreamFlix when their licensing agreement ends and are removed from My List at that time. Expiring titles show a 'Last day to watch' badge and appear in the 'Leaving soon' row before they go. Once a title is removed from the catalogue, it also disappears from My List.",
+      "notes": "Requires understanding of both licensing and My List behavior."
+    },
+    {
+      "question_id": "b-amb-003",
+      "question": "I keep getting errors about too many devices streaming, but I have several profiles. How does this work?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "acct-003",
+        "strm-007"
+      ],
+      "reference_answer": "Each account can have up to 5 profiles, but the number of simultaneous streams is limited by your plan, not by the number of profiles. If you exceed your plan's stream limit, you'll get a 'too many devices' error. Waiting a few minutes after stopping playback can help clear the count.",
+      "notes": "Tests distinction between profiles and stream limits."
+    },
+    {
+      "question_id": "b-amb-004",
+      "question": "My payment failed and now I can't watch anything. What should I do to fix this?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "bill-004",
+        "bill-005"
+      ],
+      "reference_answer": "If your payment fails, StreamFlix retries the charge several times over eight days. If all retries fail, access is suspended until you update your payment method in Account → Billing. Adding a valid card restores access immediately. Make sure your billing address matches your card issuer's records.",
+      "notes": "Combines payment failure and updating payment method."
+    },
+    {
+      "question_id": "b-amb-005",
+      "question": "I want to change my email address but I can't get into my old email anymore. Is that a problem?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "acct-002",
+        "acct-001"
+      ],
+      "reference_answer": "You can change your email address as long as you can still sign in to your account; the verification link goes to the new address. If you can't sign in because you forgot your password, reset it first. Losing access to the old email doesn't block the change.",
+      "notes": "Tests process for changing email with lost old address."
+    },
+    {
+      "question_id": "b-amb-006",
+      "question": "How do I get a refund for a charge I didn't authorize? Someone else used my account.",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "acct-007",
+        "bill-002"
+      ],
+      "reference_answer": "If you see unauthorized charges, first secure your account by changing your password and signing out of all devices. Then, report the unrecognized charge through Help → Contact us; unauthorized charges are eligible for a refund if your account was compromised.",
+      "notes": "Requires linking security steps and refund eligibility."
+    },
+    {
+      "question_id": "b-amb-007",
+      "question": "I'm moving to another country soon. What happens to my subscription and the shows I can watch?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "cont-002",
+        "bill-010"
+      ],
+      "reference_answer": "When you move countries, update your billing address; your subscription price and catalogue will adjust to the new region at your next billing date. Content availability varies by country due to licensing, so some titles may change. You'll be billed in the new region's currency.",
+      "notes": "Combines regional pricing and content catalogue changes."
+    },
+    {
+      "question_id": "b-amb-008",
+      "question": "Why is the video quality on my TV not as good as on my phone, even though I have the Premium plan?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "strm-001",
+        "dev-001",
+        "strm-008"
+      ],
+      "reference_answer": "Video quality depends on your plan, device capabilities, and connection speed. Even with Premium, your TV must support 4K and HDR, and the title must be mastered in those formats. Check your TV's compatibility and ensure your connection meets the bandwidth requirements for 4K.",
+      "notes": "Tests interplay of plan, device, and content requirements."
+    },
+    {
+      "question_id": "b-amb-009",
+      "question": "I want to delete my account completely, not just cancel my subscription. What do I need to know?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "acct-006",
+        "bill-003"
+      ],
+      "reference_answer": "Deleting your account is permanent and removes all data, unlike cancelling your subscription, which just stops billing and retains your history for 10 months. Cancel any active subscription first, especially if purchased through a third party, as deleting doesn't automatically stop third-party billing.",
+      "notes": "Requires distinguishing delete vs cancel and third-party billing."
+    },
+    {
+      "question_id": "b-amb-010",
+      "question": "How do I make sure my recommendations aren't messed up by what my partner watches?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "acct-003",
+        "cont-004",
+        "acct-005"
+      ],
+      "reference_answer": "Use separate profiles for each person, since recommendations are built per profile from viewing history and ratings. If unwanted titles influence your suggestions, you can hide them from viewing activity to remove their impact.",
+      "notes": "Tests understanding of profiles and recommendation system."
+    },
+    {
+      "question_id": "b-amb-011",
+      "question": "I signed up for a free trial but got charged right away. Why did that happen?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "trial-001",
+        "trial-003"
+      ],
+      "reference_answer": "The free trial is only available once per household and is not offered to returning subscribers or those who already used a trial. If you weren't eligible, billing starts immediately. The sign-up flow indicates trial eligibility before confirming.",
+      "notes": "Combines trial eligibility and sign-up process."
+    },
+    {
+      "question_id": "b-amb-012",
+      "question": "Why can't I find some shows my friend has on their StreamFlix? We're in different countries.",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "cont-002",
+        "cont-003"
+      ],
+      "reference_answer": "Content catalogues differ by country due to regional licensing agreements, so some titles may be available in one country but not another. Originals are available everywhere, but other titles may be missing or have different release dates depending on your location.",
+      "notes": "Tests regional content differences and release timing."
+    },
+    {
+      "question_id": "b-amb-013",
+      "question": "My subtitles are missing or out of sync on some movies. How can I fix this?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "strm-005",
+        "strm-002"
+      ],
+      "reference_answer": "Subtitle availability and language depend on the title and your region. If subtitles are out of sync, restart the title; if the problem persists, report it through Help → Report a problem. Some issues may be specific to a title's encoding.",
+      "notes": "Combines subtitle troubleshooting and regional availability."
+    },
+    {
+      "question_id": "b-amb-014",
+      "question": "How do I get StreamFlix working on my older TV? The app isn't showing up.",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "dev-001",
+        "dev-002"
+      ],
+      "reference_answer": "If your TV is from before 2018 or not on the supported list, the app may not be available. You can use a streaming stick like Roku, Fire TV, or Chromecast as a workaround for unsupported TVs.",
+      "notes": "Requires knowledge of device support and alternatives."
+    },
+    {
+      "question_id": "b-amb-015",
+      "question": "I want to watch offline on my tablet and phone, but it says I hit my device limit. How many devices can I use?",
+      "category": "ambiguous",
+      "gt_article_ids": [
+        "strm-006",
+        "bill-009"
+      ],
+      "reference_answer": "The number of devices you can use for downloads depends on your plan: Basic allows 1, Standard 2, Premium 4, and Basic Plus allows 2. If you reach the limit, you'll need to remove downloads from another device before adding a new one.",
+      "notes": "Combines download device limits and plan tiers."
+    },
+    {
+      "question_id": "b-oos-001",
+      "question": "Can I set up a profile picture using my own photo instead of the default avatars?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on managing profiles explains how to change the avatar, but does not mention whether custom images can be uploaded.",
+      "notes": "Tests for a common feature request not addressed."
+    },
+    {
+      "question_id": "b-oos-002",
+      "question": "Is there a way to see which devices are currently streaming on my account right now?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on recent device activity lists sign-ins, but does not show which devices are actively streaming at a given moment.",
+      "notes": "Near miss with device activity vs. active streams."
+    },
+    {
+      "question_id": "b-oos-003",
+      "question": "How do I transfer my viewing history to a new account if I want to start over with a different email?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. Articles explain that viewing history is tied to profiles and accounts, but do not mention transferring history between accounts.",
+      "notes": "Tests for data portability."
+    },
+    {
+      "question_id": "b-oos-004",
+      "question": "Can I pay for my subscription using Apple Pay or Google Pay?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on updating payment methods lists accepted cards and PayPal, but does not mention Apple Pay or Google Pay.",
+      "notes": "Checks for omitted payment methods."
+    },
+    {
+      "question_id": "b-oos-005",
+      "question": "If I delete my account, can I get a copy of all my viewing data before it's erased?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on deleting your account describes the process and timing, but does not mention data export or download.",
+      "notes": "Tests for data access rights."
+    },
+    {
+      "question_id": "b-oos-006",
+      "question": "Can I set up automatic parental controls that turn on at certain times of day?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on parental controls explains how to set maturity ratings and PINs, but does not mention scheduling controls by time.",
+      "notes": "Looks for time-based parental controls."
+    },
+    {
+      "question_id": "b-oos-007",
+      "question": "Is there a way to merge two existing StreamFlix accounts into one?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. No article discusses merging accounts or combining profiles, history, or subscriptions.",
+      "notes": "Tests for account management edge cases."
+    },
+    {
+      "question_id": "b-oos-008",
+      "question": "Can I get a notification if someone signs in from a new device?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on suspicious activity lists signs of unauthorized access, but does not mention proactive sign-in notifications.",
+      "notes": "Tests for security notification features."
+    },
+    {
+      "question_id": "b-oos-009",
+      "question": "How do I change the language of the entire app interface, not just subtitles or audio?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on managing profiles mentions setting the language for a profile, but does not clarify if this changes the app interface language.",
+      "notes": "Distinguishes between content and UI language."
+    },
+    {
+      "question_id": "b-oos-010",
+      "question": "Can I set up a recurring gift subscription for someone else?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. No article mentions gifting subscriptions or recurring payments for another user.",
+      "notes": "Tests for gifting features."
+    },
+    {
+      "question_id": "b-oos-011",
+      "question": "Is there a way to see how much time I’ve spent watching StreamFlix this month?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on viewing activity shows what was watched and when, but does not summarize total watch time.",
+      "notes": "Looks for usage analytics."
+    },
+    {
+      "question_id": "b-oos-012",
+      "question": "Can I set up two-factor authentication using a hardware security key instead of an app or SMS?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on two-factor authentication lists authenticator apps and SMS, but does not mention hardware security keys.",
+      "notes": "Tests for advanced 2FA options."
+    },
+    {
+      "question_id": "b-oos-013",
+      "question": "If I move to a country where StreamFlix isn’t available, can I keep using my account?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on regional content availability explains catalogues differ by country where StreamFlix operates, but does not address what happens if you move to a country where the service is not available.",
+      "notes": "Edge case for regional restrictions."
+    },
+    {
+      "question_id": "b-oos-014",
+      "question": "Can I set up a profile that is hidden from the main profile selection screen?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on managing profiles explains adding, editing, and locking profiles, but does not mention hiding profiles.",
+      "notes": "Tests for privacy within accounts."
+    },
+    {
+      "question_id": "b-oos-015",
+      "question": "Is there a way to get notified when a blocked title becomes available again?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on blocking titles explains how to block them, but does not mention notifications for unblocking or re-availability.",
+      "notes": "Tests for notification features."
+    },
+    {
+      "question_id": "b-oos-017",
+      "question": "How do I set up StreamFlix on a Linux-based smart TV?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The supported devices article lists specific TV brands and operating systems, but does not mention Linux-based smart TVs.",
+      "notes": "Tests for device support gaps."
+    },
+    {
+      "question_id": "b-oos-018",
+      "question": "Can I see a list of all titles I’ve rated with thumbs up or down?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The article on recommendations mentions that ratings influence suggestions, but does not describe viewing a list of rated titles.",
+      "notes": "Tests for user data access."
+    },
+    {
+      "question_id": "b-oos-019",
+      "question": "Is there a way to pause my subscription for a month instead of cancelling?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The articles on cancelling and deleting accounts do not mention pausing or suspending a subscription.",
+      "notes": "Looks for subscription flexibility."
+    },
+    {
+      "question_id": "b-oos-020",
+      "question": "Can I set up different billing addresses for different profiles on my account?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The billing articles explain that the billing address is tied to the account, not to individual profiles.",
+      "notes": "Tests for billing granularity."
+    },
+    {
+      "question_id": "b-oos-021",
+      "question": "If I switch from a monthly to an annual plan, do I get a discount?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The articles list only monthly pricing and do not mention annual plans or discounts.",
+      "notes": "Checks for unlisted plan options."
+    },
+    {
+      "question_id": "b-oos-022",
+      "question": "Can I set up an alert if my child tries to watch something above their maturity rating?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The parental controls article explains how to restrict content, but does not mention alerts or notifications for attempted access.",
+      "notes": "Tests for proactive parental notifications."
+    },
+    {
+      "question_id": "b-oos-025",
+      "question": "How do I get a tax invoice with my company’s VAT number on it?",
+      "category": "out_of_scope",
+      "gt_article_ids": [],
+      "reference_answer": "Not covered. The invoice article explains what appears on invoices, but does not mention adding a company VAT number.",
+      "notes": "Tests for business billing features."
+    }
+  ]
+}
