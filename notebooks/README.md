@@ -21,6 +21,7 @@ notebook's full printed run is in [`reports/llm_run/`](../reports/llm_run/).
 | 09 | [Decision model](09_decision_model.ipynb) | What are the error rates worth? |
 | 10 | [Measured answers](10_measured_answers.ipynb) | Does the demo replay the reported run? |
 | 11 | [Ticket routing](11_ticket_routing.ipynb) | Which team should each question go to, and when automatically? |
+| 12 | [Second author](12_second_author.ipynb) | Do the results hold on questions written by a different model? |
 
 **Running them.** Each `.ipynb` is generated from the `.py` file beside it; see the main
 [README](../README.md) for setup.

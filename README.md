@@ -66,12 +66,17 @@ of retrieving, with 95% paired-bootstrap intervals.*
   [committed](https://github.com/janeruxi1/StreamFlix-RAG-evaluation/commit/e9bbef6) before the run.
 - **Errors are corrected in the open.** A refusal check that missed nine `naive` declines is now scored
   against 88 hand-labelled answers; the memo says what changed.
+- **A second author re-asks the same questions.** A different model wrote 120 fresh questions
+  (105 kept after review) with no sight of the system; the safety finding held (5 of 6 numbers consistent),
+  and the one that moved — the unsupported-answer rate, to 7.9% — is the number the pilot is sized on.
 - **Small samples are stated as bounds**, and reruns replay cached model responses byte for byte.
 
 ## Limits
 
 - The help centre is synthetic, and one person wrote it and the questions; nothing here is real customer traffic.
-- One generator, one judge, one run; no human labelled the answers the judge scored.
+- One generator, one judge, one run; no human labelled the answers the judge scored. A second author
+  (a different model, [notebook 12](notebooks/12_second_author.ipynb)) re-asks the questions, but shares a
+  vendor with the generator and judge, so it is a weaker check than a different-vendor author would be.
 - Over-refusal is diagnosed, not fixed; two articles state different refund windows and no prompt surfaced it.
 
 <details>

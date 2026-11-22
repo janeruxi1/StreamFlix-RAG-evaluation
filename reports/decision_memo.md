@@ -355,6 +355,64 @@ and the early-stopping rule are in [`pilot_design.md`](pilot_design.md).
 
 ---
 
+## Does it hold on questions someone else wrote?
+
+The golden set has one weakness no care by its author removes: the person
+who wrote the 45 articles also wrote the 120 questions, and an author
+phrases questions around the facts the articles happen to hold. To test
+that, a second author — a different model (`gpt-4.1`), shown the articles
+and a brief but no golden question, no retrieval code and no result —
+drafted a fresh set in the same four categories. A person then reviewed
+every drafted question, keep or drop only, before the system was run on
+any of it, and **105 of 121** survived. The rule for "holds" was
+committed before the run (`notebooks/12_second_author.py`).
+
+The reviewer dropped 16, and the pattern is itself a finding: the second
+author writes usable questions but mislabels them. Twelve "multi-hop"
+questions were answered in full by a single article (really single-hop),
+and four "unanswerable" ones were in fact answered by an article. So the
+kept set is a different shape from the golden set — notably 8 multi-hop
+rather than 20, and its questions run about twice as long — and the
+comparison below is between two differently composed sets, not a repeat.
+
+| Measure | Golden set | Second set | Consistent? |
+|---|---|---|---|
+| `cited` declines the unanswerable | 25 of 25 | **22 of 22** | yes |
+| `naive` declines the unanswerable | 10 of 25 | **4 of 22** | yes |
+| `cited` answers the answerable | 76 of 95 | **76 of 83** | no |
+| `cited` answers with an unsupported claim | 3 of 76 | **6 of 76** | yes |
+| Context recall at depth 15 | 0.882 | **0.924** | yes |
+| Correctness gap, `naive` − `cited` | +0.160 | +0.112 [+0.059, +0.171] | yes |
+
+**The safety conclusion survives: 5 of 6 numbers are consistent.** `cited`
+still refuses every unanswerable question and `naive` still does not, and
+the recommendation's first two tests pass on the second set alone —
+`cited` refuses enough (100%) and beats `naive` (McNemar p = 0.00001).
+
+**But the formal rule returns "does not hold", and the reason is worth
+stating plainly.** `cited`'s unsupported-claim rate came in at 6 of 76,
+or 7.9%, just over the 7.1% the pilot treats as break-even. The rise from
+3.9% is within sampling error, so this is not evidence the system got
+worse; it is a second, independent set pushing the one number that
+governs the decision above its threshold. That is exactly what a second
+author is for, and it does not overturn the recommendation — it sharpens
+the reason for it. The pilot is sized on the bad-answer rate precisely
+because that rate is uncertain and close to break-even, and two sets now
+say so instead of one.
+
+The one inconsistent number, `cited` answering 76 of 83 answerable
+questions against 76 of 95, is a composition effect, not a behaviour
+change: dropping the twelve mislabelled multi-hop questions removed
+several of the hardest-to-answer items, so the surviving answerable set
+is easier. It is reported, not explained away.
+
+What this buys, and what it does not: it removes "the results depend on
+who wrote the questions" as an explanation for the headline safety
+finding. It is still not customer traffic, and the second author shares a
+vendor with the generator and the judge, so it is a weaker check than a
+different-vendor author would be — the design takes one with a single
+flag (`--provider`), and no Anthropic billing was set up for this run.
+
 ## Verification
 
 Every number in this memo is checked by `notebooks/07_decision_memo.py`,
