@@ -11,6 +11,8 @@ articles. The deliverable is not the assistant but the evidence: *is it safe to 
 and how would we know?* 120 questions with hand-labelled sources, 25 of them deliberately unanswerable,
 were written before any retrieval code. Generator `gpt-4o-mini`, judge `gpt-4o`; CI checks every number below.
 
+Two support problems share this repo and one discipline. The assistant answers questions and refuses when it cannot ground an answer; a **Banking77 intent classifier** routes incoming tickets and auto-routes only when its confidence is calibrated enough to stay 95% correct. Different data, one rule: **test before you trust, and hand off to a human when the model is not sure.**
+
 ## Key results
 
 - **Pilot the `cited` prompt with a support agent in the loop; never ship the `naive` one.**
