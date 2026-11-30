@@ -9,7 +9,7 @@ Every panel is computed by the same `src/` modules the notebooks and CI
 use, so nothing here is a special demo path that could disagree with the
 measured results.
 
-Four modes:
+Five modes:
 
   Measured results     replay of the credentialed run: every measured
                        answer with the judge's score and reason, read
@@ -18,6 +18,8 @@ Four modes:
                        every judge-free check that applies to it
   Golden set           pick a labelled question and see the evaluation
                        against its ground truth
+  Ticket routing       the second part: a Banking77 intent classifier,
+                       four models compared and a ticket you pick
   What the harness     the audit that decides whether any judge score is
   measures             worth reading at all
 
@@ -53,8 +55,10 @@ def _find_project_root(start: Path) -> Path:
 PROJECT_ROOT = _find_project_root(Path(__file__).resolve().parent)
 sys.path.insert(0, str(PROJECT_ROOT))
 
+import csv
 import json
 
+import numpy as np
 import streamlit as st
 
 from src.corpus.build import load_corpus, load_golden_set
@@ -110,6 +114,53 @@ def load_measured():
             read("06_judge_audit.json"), read("08_full_corpus.json"))
 
 
+@st.cache_data
+def load_routing():
+    """Recorded Banking77 test predictions for the router (replay, numpy only)."""
+    metrics = PROJECT_ROOT / "reports" / "metrics"
+    meta_path = metrics / "11_routing.json"
+    preds_path = metrics / "11_routing_predictions.csv"
+    test_path = PROJECT_ROOT / "data" / "routing" / "test.csv"
+    if not (meta_path.exists() and preds_path.exists() and test_path.exists()):
+        return None
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    labels = meta["labels"]
+    name2id = {n: i for i, n in enumerate(labels)}
+    texts, y_true = [], []
+    with open(test_path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            texts.append(row["text"])
+            y_true.append(name2id[row["category"]])
+    raw = {}
+    with open(preds_path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["split"] != "test":
+                continue
+            arm = row["arm"]
+            if arm == "finetune" and row["seed"] != "0":
+                continue
+            try:
+                conf = float(row["conf"])
+            except (ValueError, KeyError):
+                conf = float("nan")
+            raw.setdefault(arm, {})[int(row["idx"])] = (int(row["pred"]), conf)
+    return {"labels": labels, "texts": texts,
+            "y_true": np.array(y_true), "raw": raw}
+
+
+def macro_f1_np(y, pred, n_classes):
+    """Mean per-class F1 without sklearn (the hosted demo has only numpy)."""
+    scores = []
+    for c in range(n_classes):
+        tp = int(np.sum((pred == c) & (y == c)))
+        fp = int(np.sum((pred == c) & (y != c)))
+        fn = int(np.sum((pred != c) & (y == c)))
+        prec = tp / (tp + fp) if (tp + fp) else 0.0
+        rec = tp / (tp + fn) if (tp + fn) else 0.0
+        scores.append(2 * prec * rec / (prec + rec) if (prec + rec) else 0.0)
+    return float(np.mean(scores))
+
+
 articles, chunks, retriever = build_system()
 golden = load_questions()
 has_key, blocker = provider_ready()
@@ -118,7 +169,8 @@ record, R03, R05, R06, R08 = load_measured()
 REPO_URL = "https://github.com/janeruxi1/StreamFlix-RAG-evaluation"
 MEASURED = "Measured results"
 MODES = ([MEASURED] if record else []) + [
-    "Ask anything", "Golden set", "Is the judge trustworthy?"]
+    "Ask anything", "Golden set", "Ticket routing (Banking77)",
+    "Is the judge trustworthy?"]
 
 
 # ---------------------------------------------------------------------
@@ -547,6 +599,89 @@ elif mode == "Golden set":
                 )
         with right:
             show_evaluation(result, picked.get("reference_answer"))
+
+
+# ---------------------------------------------------------------------
+# Mode: ticket routing (Banking77 text classification)
+# ---------------------------------------------------------------------
+elif mode == "Ticket routing (Banking77)":
+    st.title("\U0001F9ED Part 2 — routing tickets by intent")
+    st.caption(
+        "The other half of a support queue: a multi-class text-classification "
+        "model that sends each ticket to the right team. Banking77 — 77 real "
+        "intents. This page replays the recorded test predictions; no model runs here."
+    )
+    RT = load_routing()
+    if RT is None:
+        st.info("Routing predictions are not in this build.")
+    else:
+        labels = RT["labels"]
+        texts = RT["texts"]
+        y_true = RT["y_true"]
+        raw = RT["raw"]
+        n_classes = len(labels)
+
+        st.subheader("Four models, head to head")
+        table = ["| Model | Test accuracy | Macro-F1 |", "|---|---|---|"]
+        for key, name in [("tfidf", "TF-IDF + logistic regression"),
+                          ("frozen", "BGE-small, frozen"),
+                          ("finetune", "BGE-small, fine-tuned"),
+                          ("llm", "gpt-4o-mini, zero-shot")]:
+            d = raw.get(key)
+            if not d:
+                continue
+            idx = np.array(sorted(d))
+            yp = np.array([d[i][0] for i in idx])
+            yt = y_true[idx]
+            acc = float((yp == yt).mean())
+            mf = macro_f1_np(yt, yp, n_classes)
+            extra = " (1,001-ticket subset)" if key == "llm" else ""
+            b = "**" if key == "finetune" else ""
+            table.append(f"| {b}{name}{b} | {b}{acc * 100:.1f}%{b} | {b}{mf:.3f}{b}{extra} |")
+        st.markdown("\n".join(table))
+        st.caption(
+            "Accuracy and macro-F1 are recomputed here from the recorded predictions "
+            "and match the README. The zero-shot LLM is scored on a 1,001-ticket subset. "
+            "Calibration (ECE) and the 95%-correct auto-route bar are in notebook 11."
+        )
+
+        st.subheader("Classify a ticket")
+        st.caption("Pick a real held-out ticket; see what the fine-tuned model predicted.")
+        fid = raw.get("finetune", {})
+        intent = st.selectbox("Intent of the ticket", sorted(labels))
+        cid = labels.index(intent)
+        cand = [i for i in range(len(texts)) if y_true[i] == cid and i in fid]
+        if not cand:
+            st.info("No held-out tickets for that intent.")
+        else:
+            def _tlabel(i):
+                return ("✓  " if fid[i][0] == cid else "✗  ") + texts[i][:72]
+            pick = st.selectbox("Ticket", cand, format_func=_tlabel)
+            pred, conf = fid[pick]
+            st.markdown(f"> {texts[pick]}")
+            c1, c2 = st.columns(2)
+            c1.metric("True intent", intent.replace("_", " "))
+            c2.metric("Predicted", labels[pred].replace("_", " "),
+                      delta=("correct" if pred == cid else "misrouted"),
+                      delta_color=("normal" if pred == cid else "inverse"))
+            if pred == cid:
+                st.caption(f"Confidence {conf:.0%}.")
+            else:
+                st.caption(
+                    f"Confidence {conf:.0%} — confused with "
+                    f"**{labels[pred].replace('_', ' ')}**, a neighbouring intent."
+                )
+
+        st.subheader("Where it goes wrong")
+        fig = PROJECT_ROOT / "reports" / "figures" / "11_routing_error_analysis.png"
+        if fig.exists():
+            st.image(str(fig))
+        st.caption(
+            "Errors concentrate among semantically adjacent intents the label set "
+            "barely separates — reverted vs declined card payment, card arrival vs "
+            "delivery estimate — so the fix is to merge or sharpen those intents, not "
+            "reach for a bigger model."
+        )
 
 
 # ---------------------------------------------------------------------

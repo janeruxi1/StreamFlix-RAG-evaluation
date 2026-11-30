@@ -17,7 +17,7 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
 MODES = ["Measured results", "Ask anything", "Golden set",
-         "Is the judge trustworthy?"]
+         "Ticket routing (Banking77)", "Is the judge trustworthy?"]
 
 
 @pytest.fixture(autouse=True)
