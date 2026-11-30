@@ -42,6 +42,10 @@ answers the most of those. Drawn from the recorded results by `scripts/make_read
 | What the evidence is worth | Cost of a wrong answer; the bad-answer rate moves the system's value 5.8x as much as the refusal rate, so the [pilot](reports/pilot_design.md) is sized on it | [09](notebooks/09_decision_model.ipynb) |
 | Route the ticket | TF-IDF, frozen and fine-tuned BGE-small (PyTorch), zero-shot LLM; calibration and a 95%-correct auto-route bar | [11](notebooks/11_ticket_routing.ipynb) |
 
+### Ticket routing as a text-classification benchmark (Banking77)
+
+The router is a self-contained multi-class **text classification** problem — 77 real banking intents (the Banking77 benchmark) — solved four ways and compared head to head: TF-IDF over word and character n-grams with logistic regression, a frozen BGE-small sentence encoder with logistic regression, that same encoder **fine-tuned** end to end (PyTorch), and a zero-shot LLM. Scored on accuracy, **macro-F1**, calibration (ECE) and selective prediction — auto-routing only above a confidence bar.
+
 | Router (Banking77, 77 intents) | Test accuracy | Auto-routed at the 95% bar | Calibration (ECE) |
 |---|---|---|---|
 | TF-IDF + logistic regression | 91.4% | 89.5% | 0.097 |
@@ -53,6 +57,10 @@ answers the most of those. Drawn from the recorded results by `scripts/make_read
 frozen embeddings is significant for only 1 of 3 seeds, but its calibration edge holds on all three. The LLM
 was scored on 1,001 tickets (14 of 1,001 unparsed) at $0.081 per 1,000. Details in the
 [routing note](reports/routing_note.md).*
+
+![Error analysis of the fine-tuned Banking77 intent classifier](reports/figures/11_routing_error_analysis.png)
+
+*Fine-tuned router (seed 0) on 3,080 held-out tickets (accuracy 93.8%, macro-F1 0.938): the 15 lowest-F1 intents and the most-confused pairs. Errors concentrate among semantically adjacent intents the label set barely separates — `reverted_card_payment` vs `declined_card_payment`, `card_arrival` vs `card_delivery_estimate`, `pending_transfer` vs `balance_not_updated_after_bank_transfer` — so the fix is to merge or disambiguate those intents and add targeted examples, not a bigger model. Drawn by `scripts/make_routing_error_figure.py`.*
 
 ![Key results at a glance](reports/figures/00_readme_summary.png)
 

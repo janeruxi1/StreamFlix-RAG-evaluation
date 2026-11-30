@@ -54,6 +54,10 @@ applied unchanged to test. Times are a laptop CPU.
   threshold on, and a cost on every ticket. Nine thousand labelled
   examples beat a much larger model that has seen none.
 
+## Error analysis
+
+Per-intent F1 on the 3,080-ticket test set runs from 0.80 to 1.00 (macro-F1 0.938). The 15 weakest intents sit almost entirely in the transfer and card-payment-status cluster — `balance_not_updated_after_bank_transfer` (0.80), `pending_transfer` (0.82), `declined_transfer` (0.85), `transfer_timing` (0.86). The most-confused pairs are revealing: `reverted_card_payment` → `declined_card_payment` (5), `card_arrival` → `card_delivery_estimate` (4), `pending_transfer` → `balance_not_updated_after_bank_transfer` (4), `top_up_reverted` → `top_up_failed` (3), `get_disposable_virtual_card` → `getting_virtual_card` (3). The mistakes are not random: they fall between intents whose wording genuinely overlaps and that a human agent would also hesitate over. That points the next iteration at the label taxonomy — merge or sharpen the overlapping intents, and add targeted examples for the transfer-status cluster — rather than at a larger model. `reports/figures/11_routing_error_analysis.png` (from `scripts/make_routing_error_figure.py`) shows both panels.
+
 ## Recommendation
 
 Route with the fine-tuned model behind a 95% threshold: about 97% of
