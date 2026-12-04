@@ -6,6 +6,10 @@
 
 **[Decision memo](reports/decision_memo.md)** · **[Live demo](https://janeruxi1-streamflix-rag-evaluation.streamlit.app/)** · **[Notebooks](notebooks/README.md)** · **[Routing note](reports/routing_note.md)**
 
+> **Question:** Is an LLM support assistant safe to put in front of customers, and how would we know?<br>
+> **Answer:** Pilot the `cited` prompt with a support agent in the loop: it refused **25 of 25** unanswerable questions with 0 fabricated citations. Never ship the `naive` one.<br>
+> **Why trust it:** The test set and the judge were validated before the system existed, a baseline that could undercut the work was committed first, and a second author's questions repeat the test.
+
 A retrieval-augmented assistant answers customer questions from a streaming service's 45 help-centre
 articles. The deliverable is not the assistant but the evidence: *is it safe to put in front of customers,
 and how would we know?* 120 questions with hand-labelled sources, 25 of them deliberately unanswerable,
@@ -68,6 +72,12 @@ was scored on 1,001 tickets (14 of 1,001 unparsed) at $0.081 per 1,000. Details 
 
 *Fine-tuned router (seed 0) on 3,080 held-out tickets (accuracy 93.8%, macro-F1 0.938): the 15 lowest-F1 intents and the most-confused pairs. Errors concentrate among semantically adjacent intents the label set barely separates — `reverted_card_payment` vs `declined_card_payment`, `card_arrival` vs `card_delivery_estimate`, `pending_transfer` vs `balance_not_updated_after_bank_transfer` — so the fix is to merge or disambiguate those intents and add targeted examples, not a bigger model. Drawn by `scripts/make_routing_error_figure.py`.*
 
+## Live demo
+
+[![The live demo](reports/figures/00_demo_screenshot.png)](https://janeruxi1-streamflix-rag-evaluation.streamlit.app/)
+
+*A still of the [live demo](https://janeruxi1-streamflix-rag-evaluation.streamlit.app/). The app sleeps after a few idle days; if it does, click "Yes, get this app back up" and it is ready in about a minute.*
+
 ## How the evidence is kept honest
 
 - **The test and the judge come first.** If the judge fails its validation cases, the run stops.
@@ -110,7 +120,7 @@ Retraining the routers needs CPU torch (`scripts/run_routing.py`, about 4.5 hour
 
 ```
 src/         corpus, retrieval, llm (provider, cache, keys), generation, evaluation, routing
-notebooks/   01-11, each a .py source of truth with a generated .ipynb
+notebooks/   01-12, each a .py source of truth with a generated .ipynb
 reports/     memo, pilot design, routing note, measured records, run logs, figures
 scripts/     the credentialed runs, notebook build, repository checks
 app/         Streamlit demo
